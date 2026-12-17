@@ -230,10 +230,7 @@ body.loading{overflow:hidden}
 .music.playing{animation:mPulse 2.4s ease-in-out infinite}
 @keyframes mPulse{0%,100%{box-shadow:0 0 0 0 rgba(124,140,255,.45)}50%{box-shadow:0 0 0 8px rgba(124,140,255,0)}}
 @media (prefers-reduced-motion:reduce){.music.playing{animation:none}}
-</style>
-</head>
-<body class="loading">
-<noscript><style>#intro{display:none}body.loading *{animation-play-state:running!important}body.loading{overflow:auto}
+
 /* Kính trong hơn: ít phủ màu, ít mờ để thấy nền phía sau */
 :root{--gl1:.22; --gl2:.04; --rim:rgba(255,255,255,.85); --rim2:rgba(255,255,255,.28); --sheen:.5}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gl1:.1; --gl2:.015; --rim:rgba(255,255,255,.45); --rim2:rgba(255,255,255,.1); --sheen:.28}}
@@ -256,7 +253,7 @@ h1{margin:26px 0 16px; text-wrap:balance}
 h1 .hi{display:block; font-size:.72em; font-weight:700; letter-spacing:.4px; color:var(--ink); opacity:.9;
   text-shadow:0 1px 10px rgba(255,255,255,.5), 0 2px 12px rgba(0,0,0,.18)}
 h1 .name{
-  font-size:1.45em; line-height:1.05; margin-top:2px; padding:.04em .1em .12em;
+  font-size:min(1.25em,10vw); line-height:1.1; margin-top:2px; padding:.04em .1em .12em; white-space:nowrap; overflow-wrap:normal;
   background:linear-gradient(100deg,#7c8cff 0%,#ff8fc0 30%,#ffd36e 55%,#7be6d8 78%,#7c8cff 100%);
   background-size:220% 100%; -webkit-background-clip:text; background-clip:text;
   -webkit-text-fill-color:transparent; color:transparent;
@@ -293,7 +290,39 @@ footer{font-size:17px; letter-spacing:.4px; color:var(--ink); opacity:.7; text-s
 .icon::after{background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 45%); opacity:.8}
 .icon svg{fill:color-mix(in srgb,var(--c) 88%,#fff); filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 55%,transparent)); position:relative; z-index:1}
 .zl .icon text{fill:#fff!important}
-</style></noscript>
+
+/* Khung logo: kính trong hơn + bóng tuyết khi di chuột */
+.icon{
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.015) 60%);
+  border:1px solid rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(3px) saturate(1.5) brightness(1.05); backdrop-filter:blur(3px) saturate(1.5) brightness(1.05);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.25), inset 1px 0 0 rgba(255,255,255,.3), inset -1px 0 0 rgba(255,255,255,.15),
+    0 6px 14px -8px rgba(90,110,190,.35);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background .35s ease, border-color .35s ease;
+}
+.icon::after{background:linear-gradient(155deg,rgba(255,255,255,.45),transparent 38%); opacity:.7}
+.icon::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .35s ease;
+  background:
+    radial-gradient(circle at 22% 28%,#fff 0 1.4px,transparent 2.4px),
+    radial-gradient(circle at 74% 20%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 84% 66%,#fff 0 1.6px,transparent 2.6px),
+    radial-gradient(circle at 30% 82%,#fff 0 1.1px,transparent 2.1px),
+    radial-gradient(circle at 58% 54%,rgba(255,255,255,.9) 0 .8px,transparent 1.8px);
+}
+a.link:hover .icon{
+  background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(220,235,255,.08) 65%);
+  border-color:rgba(255,255,255,.85);
+  box-shadow:inset 0 1.5px 0 #fff, inset 0 -1px 0 rgba(255,255,255,.5), inset 0 0 14px rgba(255,255,255,.45),
+    0 0 0 3px rgba(255,255,255,.18), 0 0 22px rgba(255,255,255,.75), 0 12px 26px -4px rgba(150,190,255,.75);
+}
+a.link:hover .icon::before{opacity:1; animation:iceTwinkle 1.6s ease-in-out infinite alternate}
+@keyframes iceTwinkle{from{opacity:.45}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){a.link:hover .icon::before{animation:none}}
+</style>
+</head>
+<body class="loading">
+<noscript><style>#intro{display:none}body.loading *{animation-play-state:running!important}body.loading{overflow:auto}</style></noscript>
 <div id="intro" role="status" aria-live="polite">
   <div class="flake" aria-hidden="true">❄</div>
   <div class="pct" id="pct">0%</div>
