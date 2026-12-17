@@ -207,6 +207,12 @@ h1::after{right:4%; bottom:-6px; animation-delay:1.3s}
 #intro .bar i{display:block; height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,#7c8cff,#ff8fc0,#ffd36e); box-shadow:0 0 12px rgba(124,140,255,.8)}
 #intro .hint{font-family:"Patrick Hand","Be Vietnam Pro",cursive; font-size:18px; color:var(--muted)}
 body.loading .avatar, body.loading h1, body.loading .bio, body.loading a.link, body.loading footer{animation-play-state:paused}
+#intro.ready{cursor:pointer}
+#intro.ready .hint{font-size:22px; color:var(--ink); animation:tapPulse 1.4s ease-in-out infinite}
+#intro.ready .bar{opacity:.5}
+#intro:focus{outline:none}
+@keyframes tapPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#intro.ready .hint{animation:none}}
 body.loading{overflow:hidden}
 
 .music{
@@ -327,8 +333,21 @@ document.getElementById('theme').addEventListener('click',function(){
     pct.textContent=v+'%'; fill.style.width=v+'%';
     if(k<1){requestAnimationFrame(step);}
     else{
-      intro.classList.add('done'); document.body.classList.remove('loading');
-      setTimeout(function(){intro.remove();},800);
+      var hint=intro.querySelector('.hint'), entered=false;
+      if(hint) hint.textContent='Chạm để vào ✨';
+      intro.classList.add('ready');
+      intro.setAttribute('tabindex','0'); intro.setAttribute('role','button');
+      intro.setAttribute('aria-label','Chạm để vào trang và bật nhạc');
+      function enter(){
+        if(entered) return; entered=true;
+        var m=document.getElementById('bgm');
+        if(m&&m.paused){var pp=m.play(); if(pp&&pp.catch) pp.catch(function(){});}
+        intro.classList.add('done'); document.body.classList.remove('loading');
+        setTimeout(function(){intro.remove();},800);
+      }
+      intro.addEventListener('click',enter);
+      intro.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});
+      intro.focus({preventScroll:true});
     }
   }
   requestAnimationFrame(step);
