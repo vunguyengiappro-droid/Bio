@@ -281,6 +281,18 @@ footer{font-size:17px; letter-spacing:.4px; color:var(--ink); opacity:.7; text-s
 /* Chữ nghiêng */
 .bio,.txt strong,.txt span{font-style:italic; font-synthesis:style}
 .bio::after{font-style:normal}
+
+/* Logo kính trong suốt */
+.icon{
+  background:linear-gradient(145deg,rgba(255,255,255,calc(var(--gl1) + .06)),rgba(255,255,255,.02));
+  border:1px solid var(--rim2);
+  -webkit-backdrop-filter:blur(6px) saturate(1.7) brightness(1.06); backdrop-filter:blur(6px) saturate(1.7) brightness(1.06);
+  box-shadow:inset 0 1.5px 0 var(--rim), inset 0 -1px 0 var(--rim2), inset 1px 0 0 var(--rim2), inset -1px 0 0 var(--rim2),
+    0 8px 18px -6px color-mix(in srgb,var(--c) 40%,transparent);
+}
+.icon::after{background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 45%); opacity:.8}
+.icon svg{fill:color-mix(in srgb,var(--c) 88%,#fff); filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 55%,transparent)); position:relative; z-index:1}
+.zl .icon text{fill:#fff!important}
 </style></noscript>
 <div id="intro" role="status" aria-live="polite">
   <div class="flake" aria-hidden="true">❄</div>
